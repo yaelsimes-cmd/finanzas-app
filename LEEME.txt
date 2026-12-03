@@ -1,0 +1,27 @@
+APP DE FINANZAS — versión preparada para sincronización privada
+
+ARCHIVOS
+- index.html: aplicación web basada en tu archivo original.
+- supabase.sql: tabla y reglas de seguridad para guardar los datos privados por cuenta.
+
+CONFIGURACIÓN NECESARIA (gratuita en los planes free disponibles)
+1. Crear un proyecto en https://supabase.com/ y guardar la contraseña de la base de datos en un lugar seguro.
+2. En el panel de Supabase, abrir SQL Editor, pegar el contenido de supabase.sql y ejecutar.
+3. En Project Settings > API, copiar Project URL y la clave pública anon/publishable (NUNCA la service_role).
+4. Abrir index.html y reemplazar:
+   PEGAR_URL_DEL_PROYECTO_SUPABASE
+   PEGAR_ANON_KEY_DE_SUPABASE
+   por los valores del proyecto.
+5. Publicar la carpeta en un hosting estático HTTPS (por ejemplo GitHub Pages).
+6. En Database > Publications, habilitar Realtime para la tabla finance_data.
+7. En Supabase Authentication > URL Configuration, agregar la URL publicada a Site URL y Redirect URLs.
+8. Abrir la web, crear una cuenta con correo y contraseña, y usar esa misma cuenta en los otros dispositivos.
+
+SEGURIDAD
+- La clave anon/publishable está diseñada para estar en el navegador; no usar nunca la clave service_role.
+- Las políticas RLS limitan la lectura y escritura al usuario autenticado propietario del registro.
+- No compartas la URL privada de administración ni contraseñas.
+- La app conserva guardado local y copias JSON como respaldo. La sincronización remota requiere conexión.
+
+NOTA
+El archivo está preparado, pero no puede sincronizar todavía hasta completar los pasos de configuración y publicación. Los servicios externos pueden cambiar sus límites del plan gratuito.
