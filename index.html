@@ -1974,9 +1974,9 @@ window.addEventListener('offline',()=>{_stLbl='';refreshSync()});
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* CONFIGURACIÓN: completar con los datos del proyecto Supabase. */
-const FINANCE_SUPABASE_URL = 'PEGAR_URL_DEL_PROYECTO_SUPABASE';
-const FINANCE_SUPABASE_ANON_KEY = 'PEGAR_ANON_KEY_DE_SUPABASE';
-const cloudConfigured = /^https:\/\//.test(FINANCE_SUPABASE_URL) && FINANCE_SUPABASE_ANON_KEY.startsWith('eyJ');
+const FINANCE_SUPABASE_URL = 'https://agajpnnneenvsuqsqwhi.supabase.co';
+const FINANCE_SUPABASE_ANON_KEY = 'sb_publishable_fubmVqfkAoZw0E7dHssxIA_YPHhATGv';
+const cloudConfigured = /^https:\/\//.test(FINANCE_SUPABASE_URL) && (FINANCE_SUPABASE_ANON_KEY.startsWith('sb_publishable_') || FINANCE_SUPABASE_ANON_KEY.startsWith('eyJ'));
 window.__financeCloudReady = cloudConfigured;
 let financeClient=null, financeUser=null, financeChannel=null, financePushTimer=null, financePushing=false, financeLastCloudStamp=0;
 const gate=document.getElementById('cloudGate'), cgMsg=document.getElementById('cgMsg'), cgSubmit=document.getElementById('cgSubmit');
